@@ -48,7 +48,7 @@
 | **Local Storage / DB** | `<e.g., SQLite (sqflite) / SharedPreferences / Hive>` |
 | **Media & Device APIs** | `<e.g., image_picker, path_provider, notifications, location>` |
 | **Testing & Quality** | `flutter_test`, `flutter analyze` |
-| **Version Control** | Git, GitHub (`commit-progression-changelog-builder` workflow) |
+| **Version Control** | Git, GitHub (`/commit` Copilot skill with progression changelog workflow) |
 
 ---
 
