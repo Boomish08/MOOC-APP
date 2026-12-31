@@ -1,4 +1,4 @@
-package com.example.rainwater_calculator
+package com.notifyloop.app
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -1,5 +1,5 @@
-name: rainwater_calculator
-description: "A new Flutter project."
+name: notifyloop
+description: "Booking, payment, and reminder management for event professionals."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -28,10 +28,19 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  file_picker: ^13.6.3
   flutter:
     sdk: flutter
+  flutter_local_notifications: ^23.2.0
+  flutter_timezone: ^5.1.1
+  google_fonts: ^9.0.0
   material_ui: ^1.14.0
+  package_info_plus: ^10.2.2
+  share_plus: ^13.3.1
   shared_preferences: ^2.5.3
+  sqflite: ^2.4.8
+  sqflite_common_ffi_web: ^1.3.2
+  timezone: ^0.11.2
 
 dev_dependencies:
   flutter_test:
@@ -44,10 +53,13 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.3
+  sqflite_common_ffi: ^2.4.8
 
 flutter_launcher_icons:
   android: true
   image_path: "../assets/icon.png"
+  adaptive_icon_background: "../assets/icon_background.png"
+  adaptive_icon_foreground: "../assets/icon_foreground.png"
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

@@ -1,40 +1,22 @@
-# <App Name>
+# Notifyloop
 
-> **Chest No:** `<Chest Number>`  
-> **Platform:** Android (Flutter)  
-> **Latest Release:** `v1.0.0` — `apk/<AppName>.apk`  
-> **Status:** `<Completed / Prototype / In Progress>`
+> **Platform:** Android & Web (Flutter)  
+> **Latest Release:** `v1.0.0` — [`apk/notifyloop-1.0.0.apk`](apk/notifyloop-1.0.0.apk) (59.3 MB)  
+> **Status:** `Completed`
 
 ---
 
 ## Description
 
-<!-- Write a clear, engaging 6–8 line description covering:
-  1. What the app is and the real-world problem it solves.
-  2. Who the target users are.
-  3. Core workflows (what a user can actually do end-to-end).
-  4. What makes the experience smooth, safe, or practical.
-  5. Whether it runs offline/locally or connects to a backend.
-  6. The overall design approach (e.g., accessible Material 3 UI). -->
-
-`<Line 1: Introduce the app and the problem it addresses.>`
-`<Line 2: Explain who the primary users are and how they benefit.>`
-`<Line 3: Describe the core end-to-end workflow.>`
-`<Line 4: Highlight key capabilities such as search, filtering, tracking, or alerts.>`
-`<Line 5: Explain data storage/persistence and offline support.>`
-`<Line 6: Mention the UI/UX design focus (accessibility, clarity, light/dark mode).>`
-`<Line 7: Note privacy, validation, or safety safeguards included.>`
-`<Line 8: Summarize the current scope (e.g., local demo vs. live multi-user backend).>`
+Notifyloop is a booking, payment, and reminder management application built for event professionals such as photographers, planners, decorators, and entertainers. It replaces scattered spreadsheets and notes with a unified workspace to track client bookings, venues, event dates, and installment payments. Users can create and edit bookings with service categories, log partial or full payments, and view upcoming events and payment deadlines on an interactive monthly calendar. All records are stored locally on the device using SQLite (`sqflite` on mobile and `sqflite_common_ffi_web` on web) for reliable offline access. Configurable local notifications remind users ahead of upcoming events and unpaid due dates at their preferred advance days and time. Built-in JSON backup/restore and CSV export make it easy to safeguard data or share booking records, all wrapped in a clean Material 3 interface with smooth fade-slide transitions and clear validation.
 
 ---
 
 ## Outcome
 
-<!-- Summarize the concrete results achieved by this application in 3–5 lines or bullets. -->
-
-- **User Impact:** `<How the app simplifies, speeds up, or improves the target task.>`
-- **Functional Deliverable:** `<Fully working Flutter prototype with X screens, local persistence, and release APK.>`
-- **Quality & Reliability:** `<Verified with flutter analyze, unit/widget tests, and device/emulator testing.>`
+- **User Impact:** Streamlines client booking management, balance tracking, and deadline reminders in one offline-first mobile and web app.
+- **Functional Deliverable:** Complete Flutter application with Home, Bookings, Calendar, and Settings screens, local SQLite storage, local notifications, JSON backup/restore, CSV export, and a compiled release APK (`notifyloop-1.0.0.apk`).
+- **Quality & Reliability:** Verified with `flutter analyze` (0 errors), `flutter test` (14/14 tests passing), and a release APK build (`flutter build apk --release`).
 
 ---
 
@@ -43,57 +25,34 @@
 | Category | Technology / Tool |
 |---|---|
 | **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`ThemeData`, light/dark themes, responsive layout) |
-| **State Management** | `<e.g., Provider / Riverpod / ChangeNotifier>` |
-| **Local Storage / DB** | `<e.g., SQLite (sqflite) / SharedPreferences / Hive>` |
-| **Media & Device APIs** | `<e.g., image_picker, path_provider, notifications, location>` |
-| **Testing & Quality** | `flutter_test`, `flutter analyze` |
-| **Version Control** | Git, GitHub (`/commit` Copilot skill with progression changelog workflow) |
+| **UI & Design** | Material 3 (`material_ui`, light/dark themes, `AnimatedSwitcher` fade-slide transitions, responsive layout) |
+| **State Management** | `ChangeNotifier` (`BookingController`, `SettingsController`) |
+| **Local Storage / DB** | SQLite (`sqflite`, `sqflite_common_ffi_web`) with `SharedPreferences` settings & legacy migration |
+| **Notifications & Device APIs** | `flutter_local_notifications`, `timezone`, `flutter_timezone`, `file_picker`, `share_plus`, `package_info_plus` |
+| **Testing & Quality** | `flutter_test`, `sqflite_common_ffi`, `flutter analyze` |
+| **Version Control** | Git, GitHub (`/commit` progression changelog workflow) |
 
 ---
 
 ## Key Features
 
-- **<Feature 1 Name>:** `<1–2 line explanation of what it does and why it matters.>`
-- **<Feature 2 Name>:** `<1–2 line explanation.>`
-- **<Feature 3 Name>:** `<1–2 line explanation.>`
-- **<Feature 4 Name>:** `<1–2 line explanation.>`
-- **<Feature 5 Name>:** `<1–2 line explanation.>`
-- **<Feature 6 Name>:** `<1–2 line explanation.>`
+- **Bookings & Payment Tracking:** Create, search, edit, and delete bookings with service categories, venues, fee/paid/balance tracking, and payment history logs.
+- **Monthly Calendar:** Interactive month view with distinct markers for event dates and unpaid payment deadlines; tap any date to inspect related bookings.
+- **SQLite Persistence:** Automatically stores bookings and payment entries in a local SQLite database and loads saved records on app startup.
+- **Local Reminders:** Schedules device notifications for upcoming events and payment due dates with configurable advance days and notification time.
+- **JSON Backup & Restore:** Export all bookings and payment histories as a structured JSON backup, and restore from a backup file after explicit confirmation.
+- **CSV Export:** Export booking records as RFC-4180 CSV and share directly via the system share sheet.
 
 ---
 
-## Screenshots
-
-<!-- Replace or add screenshots saved inside assets/screenshots/ -->
-
-| App Shell | `<Screen 2>` | `<Screen 3>` |
-| :---: | :---: | :---: |
-| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-...png -->` | `<!-- assets/screenshots/03-...png -->` |
-
----
-
-## App Icon (Optional)
-
-To set a custom Android app icon:
-1. Upload a square PNG image to `assets/icon.png` (recommended `1024×1024`).
-2. Run inside `Source-Code/`:
-   ```bash
-   flutter pub get
-   dart run flutter_launcher_icons
-   ```
-3. Rebuild the app/APK.
-
-> **No image?** Just leave it — if `assets/icon.png` isn't added, the default Flutter icon stays as-is and nothing breaks.
-
----
-
-## Latest Release & APK
+## Latest Release & APK Download
 
 - **Version:** `v1.0.0`
-- **Build Command:** `flutter build apk --release`
-- **APK File:** [`apk/`](apk/) → `apk/<AppName>.apk`
-- **Changelog Entry:** See the top section of [CHANGELOG.md](CHANGELOG.md) for the latest release notes and commit progression.
+- **APK File (Local Repo):** [`apk/notifyloop-1.0.0.apk`](apk/notifyloop-1.0.0.apk) (59.3 MB)
+- **Direct Download (GitHub Raw, after push):** [Download `notifyloop-1.0.0.apk`](https://github.com/Boomish08/MOOC-APP/raw/main/apk/notifyloop-1.0.0.apk)
+- **GitHub Releases:** [View Releases](https://github.com/Boomish08/MOOC-APP/releases)
+- **Build Command:** `flutter build apk --release -t lib/main.dart`
+- **Changelog Entry:** See [CHANGELOG.md](CHANGELOG.md) for the release history and commit progression.
 
 ---
 
@@ -102,11 +61,11 @@ To set a custom Android app icon:
 ```text
 .
 ├── Source-Code/        # Flutter application (lib/, android/, web/, test/, pubspec.yaml)
-├── apk/                # Compiled release APK build output
+├── apk/                # Compiled release APK (notifyloop-1.0.0.apk)
 ├── assets/
-│   └── screenshots/    # App screenshots embedded in README & documentation
+│   └── screenshots/    # App screenshots
 ├── .agents/            # Commit progression changelog builder skill
-├── setup/              # Setup scripts (setup.ps1, setup.sh) & workflow instructions
+├── setup/              # Setup scripts & workflow instructions
 ├── CHANGELOG.md        # Two-commit progression log & release history
 └── README.md           # Project overview & latest release documentation
 ```
@@ -123,8 +82,8 @@ To set a custom Android app icon:
 ### Run Locally
 ```bash
 # 1. Clone the repository
-git clone <your-repo-url>
-cd <repo-folder>
+git clone https://github.com/Boomish08/MOOC-APP.git
+cd MOOC-APP
 
 # 2. Install Flutter dependencies
 cd Source-Code
@@ -137,9 +96,9 @@ flutter run
 ### Build Release APK
 ```bash
 cd Source-Code
-flutter build apk --release
+flutter build apk --release -t lib/main.dart
 ```
-Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` into `apk/<AppName>.apk`.
+Copy `Source-Code/build/app/outputs/flutter-apk/app-release.apk` to `apk/notifyloop-1.0.0.apk`.
 
 ---
 
@@ -147,17 +106,16 @@ Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-relea
 
 | Check | Command | Result |
 |---|---|---|
-| Static Analysis | `flutter analyze` | `<PASS / Notes>` |
-| Unit & Widget Tests | `flutter test` | `<PASS / X tests passed>` |
-| Release Build | `flutter build apk --release` | `<PASS / File size>` |
-| Device / Emulator Test | `flutter run` | `<Device model & notes>` |
+| Static Analysis | `flutter analyze` | PASS (0 errors) |
+| Unit & Widget Tests | `flutter test` | PASS (14/14 tests passed) |
+| Release Build | `flutter build apk --release -t lib/main.dart` | PASS (`notifyloop-1.0.0.apk`, 59.3 MB) |
 
 ---
 
 ## Limitations & Future Scope
 
-- **Current Limitations:** `<e.g., Local demo data only; no live cloud backend or push notifications yet.>`
-- **Future Enhancements:** `<e.g., Cloud sync, authentication, real-time notifications, analytics.>`
+- **Current Limitations:** Data is stored locally on the device (no cloud sync or multi-user authentication).
+- **Future Enhancements:** Cloud backup sync, multi-device login, and automated client invoice PDFs.
 
 ---
 
